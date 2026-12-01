@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 Годом! 🎅</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .santa {
+            font-size: 80px;
+            animation: jump 1s infinite alternate;
+        }
+        @keyframes jump {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+        .timer {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 18px;
+        }
+        .box b {
+            display: block;
+            font-size: 36px;
+            color: #ffeb3b;
+        }
+        button {
+            padding: 18px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #ffeb3b;
+            color: #000;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #text {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="santa">🎅🎄</div>
+    <h1>До Нового 2027 Года осталось:</h1>
+
+    <div class="timer">
+        <div class="box"><b id="d">00</b>Дней</div>
+        <div class="box"><b id="h">00</b>Часов</div>
+        <div class="box"><b id="m">00</b>Минут</div>
+        <div class="box"><b id="s">00</b>Секунд</div>
+    </div>
+
+    <button onclick="showWish()">🎁 Нажми для пожелания!</button>
+
+    <div id="text">Жми на желтую кнопку!</div>
+
+    <script>
+        var wishes = [
+            "Пусть в 2027 году оливье не кончается, а бока не растут! 🥗😂",
+            "Желаю, чтобы зарплата росла быстрее цен на мандарины! 🍊💸",
+            "Пусть Дед Мороз завалит тебя горой подарков! 🎁🎅",
+            "Желаю высыпаться так сладко, как кот под ёлкой! 🐱🎄",
+            "Пусть батарейка на телефоне и твоя энергия всегда держат 100%! 🔋⚡"
+        ];
+
+        function showWish() {
+            var num = Math.floor(Math.random() * wishes.length);
+            document.getElementById("text").innerText = wishes[num];
+        }
+
+        function timer() {
+            var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+            var now = new Date().getTime();
+            var diff = target - now;
+
+            if (diff > 0) {
+                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                var mins = Math.floor((diff / 1000 / 60) % 60);
+                var secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById("d").innerText = days;
+                document.getElementById("h").innerText = hours;
+                document.getElementById("m").innerText = mins;
+                document.getElementById("s").innerText = secs;
+            }
+        }
+
+        setInterval(timer, 1000);
+        timer();
+    </script>
+
+</body>
+</html>
